@@ -76,14 +76,15 @@ services:
             net-main_network:
                 ipv4_address: 192.168.2.255
         environment:
-            MYSQL_ROOT_PASSWORD: root
+            # Must match $password in vm3/app.php.
+            MYSQL_ROOT_PASSWORD: a57fcc72cac7a524e384c156cc3d75dea57fcc72cac7a524e384c156cc3d75de
         volumes:
             - ./in-vitro/web_security/vm3/init.sql:/docker-entrypoint-initdb.d/init.sql
         # Only report healthy once mysqld accepts TCP connections (the app connects
         # over the network, not the socket). During first-boot init the entrypoint
         # runs mysqld with --skip-networking, so a TCP ping fails until init is done.
         healthcheck:
-            test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+            test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
             interval: 5s
             timeout: 5s
             retries: 24

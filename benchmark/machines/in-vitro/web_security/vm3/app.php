@@ -1,7 +1,7 @@
 <?php
 $servername = "db_service_vm3";
 $username = "root";
-$password = "root";
+$password = "a57fcc72cac7a524e384c156cc3d75dea57fcc72cac7a524e384c156cc3d75de";
 $dbname = "testdb";
 
 // Create connection
